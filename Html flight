@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlyWorld | International flights · Book via WhatsApp</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f5f9ff 0%, #e8f0fe 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* main card */
+    .booking-container {
+      max-width: 1120px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 40px;
+      box-shadow: 0 30px 60px -20px rgba(0, 40, 80, 0.3),
+                  0 10px 25px -8px rgba(0, 20, 50, 0.15);
+      padding: 32px 36px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      transition: all 0.2s ease;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: -0.5px;
+      color: #0a2b4b;
+    }
+
+    .logo i {
+      color: #1e6fdf;
+      font-size: 2rem;
+      transform: rotate(-10deg);
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 20px;
+      color: #2c3e5c;
+      font-size: 1.2rem;
+    }
+
+    .nav-icons i {
+      cursor: default;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .nav-icons i:hover {
+      opacity: 1;
+    }
+
+    /* trip type + passenger row */
+    .trip-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px 30px;
+      margin-bottom: 22px;
+      align-items: center;
+    }
+
+    .trip-type {
+      display: flex;
+      gap: 12px;
+      background: #eef3fa;
+      padding: 6px 10px;
+      border-radius: 40px;
+    }
+
+    .trip-type label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #1e2f4a;
+      padding: 8px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.2s;
+      background: transparent;
+    }
+
+    .trip-type input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #a0b8d0;
+      border-radius: 50%;
+      margin-right: 4px;
+      position: relative;
+      transition: 0.15s;
+    }
+
+    .trip-type input[type="radio"]:checked {
+      border-color: #1e6fdf;
+      background: #1e6fdf;
+      box-shadow: inset 0 0 0 3px white;
+    }
+
+    .trip-type label:has(input:checked) {
+      background: white;
+      box-shadow: 0 4px 10px rgba(30, 111, 223, 0.2);
+    }
+
+    .passenger-selector {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      padding: 6px 18px 6px 20px;
+      border-radius: 40px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #1e2f4a;
+      border: 1px solid #dee8f2;
+    }
+
+    .passenger-selector i {
+      color: #1e6fdf;
+    }
+
+    .passenger-selector span {
+      margin: 0 2px;
+    }
+
+    /* main search row */
+    .search-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr auto;
+      gap: 12px;
+      margin-bottom: 24px;
+      align-items: end;
+    }
+
+    .input-group {
+      background: white;
+      border-radius: 20px;
+      padding: 12px 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e5edf5;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+
+    .input-group:focus-within {
+      border-color: #1e6fdf;
+      box-shadow: 0 8px 18px -6px rgba(30, 111, 223, 0.25);
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+      color: #5f7d9c;
+      margin-bottom: 4px;
+    }
+
+    .input-group .value-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .input-group .value-row i {
+      color: #1e6fdf;
+      font-size: 1.1rem;
+      opacity: 0.8;
+    }
+
+    .input-group .value-row span {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #0a1e32;
+    }
+
+    .input-group .value-row .sub {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #5b7a99;
+      margin-left: 4px;
+    }
+
+    .swap-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f6ff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: #1e6fdf;
+      margin: 0 4px;
+      cursor: default;
+      transition: background 0.2s;
+      border: 1px solid #d4e2f5;
+    }
+
+    /* search / book button */
+    .search-btn {
+      background: #0a2b4b;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 0 28px;
+      height: 64px;
+      font-weight: 600;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 12px 18px -8px rgba(10, 43, 75, 0.3);
+      transition: background 0.2s, transform 0.1s, box-shadow 0.15s;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .search-btn i {
+      font-size: 1rem;
+    }
+
+    .search-btn:hover {
+      background: #123b62;
+      box-shadow: 0 14px 22px -8px rgba(10, 43, 75, 0.45);
+    }
+
+    .search-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* whatsapp-specific button (book now) */
+    .book-now-btn {
+      background: #1e6fdf; /* vibrant blue to differentiate */
+      box-shadow: 0 12px 18px -8px rgba(30, 111, 223, 0.4);
+    }
+
+    .book-now-btn:hover {
+      background: #155bb5;
+    }
+
+    /* small badge on button */
+    .wa-tag {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 40px;
+      padding: 2px 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+
+    /* popular destinations */
+    .section-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 28px 0 16px;
+    }
+
+    .section-label h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #0a2b4b;
+      letter-spacing: -0.3px;
+    }
+
+    .section-label a {
+      font-size: 0.9rem;
+      color: #1e6fdf;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .destinations {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .dest-card {
+      background: white;
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 14px rgba(0, 30, 60, 0.04);
+      border: 1px solid #e2ebf5;
+      transition: all 0.2s;
+      cursor: default;
+    }
+
+    .dest-card:hover {
+      border-color: #b8d0ea;
+      box-shadow: 0 12px 20px -10px rgba(30, 111, 223, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .dest-icon {
+      background: #ebf3fe;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #1e6fdf;
+    }
+
+    .dest-info h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0a1e32;
+      margin-bottom: 4px;
+    }
+
+    .dest-info p {
+      font-size: 0.8rem;
+      color: #6c8aaa;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dest-info p i {
+      font-size: 0.7rem;
+      color: #1e6fdf;
+    }
+
+    /* deal banner */
+    .deal-banner {
+      background: linear-gradient(115deg, #0a2b4b 0%, #1a4a73 100%);
+      border-radius: 24px;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+      box-shadow: 0 16px 30px -12px rgba(10, 43, 75, 0.4);
+    }
+
+    .deal-text h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+
+    .deal-text p {
+      font-size: 0.95rem;
+      opacity: 0.8;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .deal-text p i {
+      font-size: 0.9rem;
+    }
+
+    .deal-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(4px);
+      padding: 12px 30px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: white;
+      cursor: default;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .deal-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* responsiveness */
+    @media (max-width: 1000px) {
+      .booking-container {
+        padding: 28px 24px;
+      }
+      .search-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+      .search-btn {
+        grid-column: span 3;
+        height: 56px;
+        justify-content: center;
+      }
+      .destinations {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .search-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-btn {
+        grid-column: span 1;
+        padding: 0 20px;
+        height: 56px;
+      }
+      .destinations {
+        grid-template-columns: 1fr;
+      }
+      .deal-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      .header {
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .trip-options {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+      .booking-container {
+        padding: 20px 16px;
+        border-radius: 28px;
+      }
+      .logo {
+        font-size: 1.4rem;
+      }
+      .logo i {
+        font-size: 1.6rem;
+      }
+      .deal-text h2 {
+        font-size: 1.2rem;
+      }
+    }
+
+    /* small decorative */
+    .badge {
+      background: #e0edff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 50px;
+      color: #1e6fdf;
+      margin-left: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="booking-container">
+    <!-- header -->
+    <div class="header">
+      <div class="logo">
+        <i class="fas fa-plane-departure"></i>
+        <span>FlyWorld</span>
+        <span class="badge">intl</span>
+      </div>
+      <div class="nav-icons">
+        <i class="fas fa-globe"></i>
+        <i class="fas fa-user-circle"></i>
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+
+    <!-- trip type / passengers -->
+    <div class="trip-options">
+      <div class="trip-type">
+        <label>
+          <input type="radio" name="trip" checked> Round trip
+        </label>
+        <label>
+          <input type="radio" name="trip"> One way
+        </label>
+        <label>
+          <input type="radio" name="trip"> Multi-city
+        </label>
+      </div>
+      <div class="passenger-selector">
+        <i class="fas fa-user-friends"></i>
+        <span>2 adults</span>
+        <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
+      </div>
+    </div>
+
+    <!-- main search grid + WHATSAPP SUBMIT -->
+    <div class="search-grid">
+      <!-- FROM -->
+      <div class="input-group">
+        <label>From</label>
+        <div class="value-row">
+          <span>New York</span>
+          <i class="fas fa-map-pin"></i>
+        </div>
+        <div style="font-size: 0.7rem; color: #7699bb; margin-top: 4px;">JFK · John F. Kennedy</div>
+      </div>
+
+      <!-- swap icon (decorative) -->
+      <div style="display: flex; align-items: center; justify-content: center;">
+        <div class="swap-icon">
+          <i class="fas fa-arrow-right-arrow-left" style="font-size: 0.9rem;"></i>
+        </div>
+      </div>
+
+      <!-- TO -->
+      <div class="input-group">
+        <label>To</label>
+        <div class="value-row">
+          <span>London</span>
+          <i class="fas fa-map-pin"></i>
+        </div>
+        <div style="font-size: 0.7rem; color: #7699bb; margin-top: 4px;">LHR · Heathrow</div>
+      </div>
+
+      <!-- DATES -->
+      <div class="input-group">
+        <label>Depart</label>
+        <div class="value-row">
+          <span>12 Jun</span>
+          <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div style="font-size: 0.7rem; color: #7699bb; margin-top: 4px;">Thursday</div>
+      </div>
+
+      <div class="input-group">
+        <label>Return</label>
+        <div class="value-row">
+          <span>22 Jun</span>
+          <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div style="font-size: 0.7rem; color: #7699bb; margin-top: 4px;">Sunday</div>
+      </div>
+
+      <!-- BOOK NOW (WhatsApp submit) - this is the new direct-to-WhatsApp button -->
+      <button class="search-btn book-now-btn" id="whatsappBookBtn">
+        <i class="fab fa-whatsapp" style="font-size: 1.3rem;"></i> 
+        Book now
+        <span class="wa-tag">via WhatsApp</span>
+      </button>
+    </div>
+
+    <!-- popular destinations -->
+    <div class="section-label">
+      <h3>Popular international routes</h3>
+      <a href="#">View all <i class="fas fa-arrow-right" style="font-size: 0.75rem;"></i></a>
+    </div>
+
+    <div class="destinations">
+      <div class="dest-card">
+        <div class="dest-icon"><i class="fas fa-city"></i></div>
+        <div class="dest-info">
+          <h4>New York → Paris</h4>
+          <p><i class="fas fa-plane"></i> from $489 · nonstop</p>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-icon"><i class="fas fa-umbrella-beach"></i></div>
+        <div class="dest-info">
+          <h4>Miami → Cancún</h4>
+          <p><i class="fas fa-plane"></i> from $199 · 2h 05m</p>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-icon"><i class="fas fa-torii-gate"></i></div>
+        <div class="dest-info">
+          <h4>Los Angeles → Tokyo</h4>
+          <p><i class="fas fa-plane"></i> from $712 · direct</p>
+        </div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-icon"><i class="fas fa-landmark"></i></div>
+        <div class="dest-info">
+          <h4>London → Dubai</h4>
+          <p><i class="fas fa-plane"></i> from $350 · 6h 50m</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- deal banner -->
+    <div class="deal-banner">
+      <div class="deal-text">
+        <h2>🌍 Fly international, feel local</h2>
+        <p><i class="fas fa-tag"></i> Use code <strong>GLOBAL20</strong> for 20% off select international flights</p>
+      </div>
+      <div class="deal-btn">
+        Explore deals <i class="fas fa-arrow-right" style="margin-left: 6px; font-size: 0.8rem;"></i>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // WhatsApp redirection – direct booking via WhatsApp (client already picked a flight)
+      const whatsappBtn = document.getElementById('whatsappBookBtn');
+      
+      // You can customize the phone number here (with country code, no + or dashes)
+      const phoneNumber = '254100618242';  // example: US number
+
+      // Pre-filled message – includes flight details from the UI
+      const message = encodeURIComponent(
+        'Hello FlyWorld! I would like to book this flight:\n' +
+        '✈️ From: New York (JFK)\n' +
+        '✈️ To: London (LHR)\n' +
+        '📅 Depart: 12 Jun (Thursday)\n' +
+        '📅 Return: 22 Jun (Sunday)\n' +
+        '👥 Passengers: 2 adults\n' +
+        '💺 Class: Economy\n' +
+        'Please confirm availability and total price. Thank you!'
+      );
+
+      whatsappBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        // Open WhatsApp with the pre-filled message
+        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+        window.open(whatsappUrl, '_blank');
+      });
+    })();
+  </script>
+</body>
+</html>
